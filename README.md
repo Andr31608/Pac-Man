@@ -18,13 +18,13 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Obiettivo:** preparare l'ambiente di sviluppo.
 
-- [ ] 1. Creare un nuovo progetto C++ in Visual Studio.
-- [ ] 2. Inserire e configurare la libreria `immediate2d.h`.
-- [ ] 3. Creare il file `Main.cpp`.
-- [ ] 4. Scrivere il codice necessario per inizializzare la libreria.
-- [ ] 5. Aprire una finestra di gioco.
-- [ ] 6. Impostare dimensioni e colore dello sfondo.
-- [ ] 7. Verificare che il programma funzioni correttamente.
+- [x] 1. Creare un nuovo progetto C++ in Visual Studio.
+- [x] 2. Inserire e configurare la libreria `immediate2d.h`.
+- [x] 3. Creare il file `Main.cpp`.
+- [x] 4. Scrivere il codice necessario per inizializzare la libreria.
+- [x] 5. Aprire una finestra di gioco.
+- [x] 6. Impostare dimensioni e colore dello sfondo.
+- [x] 7. Verificare che il programma funzioni correttamente.
 
 **Risultato:** una finestra vuota pronta per ospitare il gioco.
 
