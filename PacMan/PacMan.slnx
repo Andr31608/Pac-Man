@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PacMan/PacMan.vcxproj" />
+  <Project Path="PacMan/PacMan.vcxproj" Id="4f09b697-83a6-4fbb-ac47-81edb2f7fd0a" />
 </Solution>
