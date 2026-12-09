@@ -1,2 +1,2 @@
 # PacMan
-Progetto per vacanze
+Progetto per vacanze eseguito in C++
