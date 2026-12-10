@@ -58,3 +58,11 @@ Realizzare un Pac-Man completo e giocabile, con:
 - ❤️ Vite e Game Over.
 - 🏆 Condizione di vittoria.
 - ✨ Grafica curata e animazioni.
+
+---
+
+<div align="center">
+
+**Made by Andrea**
+
+</div>
