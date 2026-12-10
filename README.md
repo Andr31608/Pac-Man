@@ -66,3 +66,7 @@ Realizzare un Pac-Man completo e giocabile, con:
 **Made by Andrea**
 
 </div>
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).
