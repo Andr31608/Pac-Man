@@ -1,4 +1,4 @@
-# 🎮 PAC-MAN: Neon Maze
+# 👾 🟡 👻 PAC-MAN: Neon Maze
 
 ## 📚 Descrizione del progetto
 
@@ -14,7 +14,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 # 🗺️ ROADMAP — Guida allo sviluppo
 
-## 🟦 FASE 1 — Preparazione del progetto
+## 🟩 FASE 1 — Preparazione del progetto
 
 **Obiettivo:** preparare l'ambiente di sviluppo.
 
@@ -28,7 +28,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** una finestra vuota pronta per ospitare il gioco.
 
-## 🟦 FASE 2 — Imparare a disegnare con Immediate2D
+## 🟥 FASE 2 — Imparare a disegnare con Immediate2D
 
 **Obiettivo:** prendere confidenza con la grafica.
 
@@ -41,7 +41,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** saper creare gli elementi grafici necessari per Pac-Man.
 
-## 🟦 FASE 3 — Creazione della mappa con le matrici
+## 🟥 FASE 3 — Creazione della mappa con le matrici
 
 **Obiettivo:** costruire il labirinto.
 
@@ -59,7 +59,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** un labirinto completo disegnato nella finestra.
 
-## 🟦 FASE 4 — Creazione e movimento di Pac-Man
+## 🟥 FASE 4 — Creazione e movimento di Pac-Man
 
 **Obiettivo:** creare il personaggio principale e renderlo controllabile.
 
@@ -73,7 +73,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** Pac-Man si muove all'interno del labirinto.
 
-## 🟦 FASE 5 — Collisioni e raccolta dei pallini
+## 🟥 FASE 5 — Collisioni e raccolta dei pallini
 
 **Obiettivo:** trasformare il labirinto in un ambiente interattivo.
 
@@ -88,7 +88,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** il giocatore può completare il labirinto raccogliendo tutti i pallini.
 
-## 🟦 FASE 6 — Creazione dei fantasmini
+## 🟥 FASE 6 — Creazione dei fantasmini
 
 **Obiettivo:** introdurre gli avversari.
 
@@ -102,7 +102,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** i fantasmini si muovono autonomamente all'interno del labirinto.
 
-## 🟦 FASE 7 — Sistema di gioco
+## 🟥 FASE 7 — Sistema di gioco
 
 **Obiettivo:** aggiungere tutte le regole necessarie per giocare.
 
@@ -116,7 +116,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** una partita completa dall'inizio alla fine.
 
-## 🟦 FASE 8 — Menu principale e interfaccia
+## 🟥 FASE 8 — Menu principale e interfaccia
 
 **Obiettivo:** dare al gioco l'aspetto di un vero videogioco arcade.
 
@@ -130,7 +130,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** il gioco dispone di un menu e di un'interfaccia completa.
 
-## 🟦 FASE 9 — Miglioramento grafico NEON
+## 🟥 FASE 9 — Miglioramento grafico NEON
 
 **Obiettivo:** rendere il gioco visivamente spettacolare.
 
@@ -145,7 +145,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** uno stile grafico moderno e riconoscibile.
 
-## 🟦 FASE 10 — Audio e contenuti aggiuntivi
+## 🟥 FASE 10 — Audio e contenuti aggiuntivi
 
 **Obiettivo:** completare l'esperienza di gioco.
 
@@ -159,7 +159,7 @@ La guida seguente contiene tutti i passaggi da seguire, in ordine cronologico, p
 
 **Risultato:** un gioco più completo e coinvolgente.
 
-## 🟦 FASE 11 — Test e rifinitura
+## 🟥 FASE 11 — Test e rifinitura
 
 **Obiettivo:** controllare che tutto funzioni correttamente.
 
