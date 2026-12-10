@@ -5,7 +5,7 @@
 **Linguaggio:** C++  
 **Libreria grafica:** [immediate2d.h](https://github.com/Andr31608/Pac-Man/blob/main/immediate2d.h)  
 **Ambiente:** Visual Studio  
-**File principale:** [Main.cpp](main.cpp)
+**File principale:** [Main.cpp](https://github.com/Andr31608/Pac-Man/blob/main/PacMan/PacMan/Main.cpp)
 
 ## 🧱 1. Struttura del gioco
 - [x] Creare la finestra grafica.
