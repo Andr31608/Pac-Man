@@ -16,7 +16,7 @@ const int TILE_SIZE = 28;
 
 // ==================== MAPPA ====================
 
-char mappa[RIGHE][COLONNE + 1] = {
+char mappa1[RIGHE][COLONNE + 1] = {      //legenda: # = muro, - = porta, . = puntino, o = power pellet, P = Pac-Man
     "############################",
     "#............##............#",
     "#.####.#####.##.#####.####.#",
@@ -50,6 +50,7 @@ char mappa[RIGHE][COLONNE + 1] = {
     "                            "
 };
 
+
 // ==================== VARIABILI ====================
 
 // Posizione iniziale di Pac-Man
@@ -81,7 +82,7 @@ bool cellaLibera(int r, int c) {
         return false;
     }
 
-    char cella = mappa[r][c];
+    char cella = mappa1[r][c];  
 
     // Non attraversa muri e porta
     return (cella != '#' && cella != '-');
@@ -119,16 +120,16 @@ void aggiornaPacMan() {
         }
 
         // Mangia i puntini
-        if (mappa[pacR][pacC] == '.') {
+        if (mappa1[pacR][pacC] == '.') {
 
-            mappa[pacR][pacC] = ' ';
+            mappa1[pacR][pacC] = ' ';
             punteggio += 10;
         }
 
         // Mangia i power pellet
-        else if (mappa[pacR][pacC] == 'o') {
+        else if (mappa1[pacR][pacC] == 'o') {
 
-            mappa[pacR][pacC] = ' ';
+            mappa1[pacR][pacC] = ' ';
             punteggio += 50;
         }
     }
@@ -150,7 +151,7 @@ void disegnaTutto() {
             int x = c * TILE_SIZE;
             int y = r * TILE_SIZE;
 
-            char cella = mappa[r][c];
+            char cella = mappa1[r][c];
 
             // Muri
             if (cella == '#') {
@@ -286,8 +287,8 @@ void schermataIniziale() {
 
 void run() {
 
-    // Pulisce la P iniziale dalla mappa
-    mappa[pacR][pacC] = ' ';
+    // Pulisce la P iniziale dalla          
+    mappa1[pacR][pacC] = ' ';
 
     // Attiva il double buffering
     UseDoubleBuffering(true);
