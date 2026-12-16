@@ -1,11 +1,358 @@
+
 #define IMM2D_IMPLEMENTATION
 
-#define IMM2D_WIDTH 350
-#define IMM2D_HEIGHT 200
+#include <string>
+
+const int RIGHE = 31;
+const int COLONNE = 28;
+const int TILE_SIZE = 28;
+
+#define IMM2D_WIDTH (COLONNE * TILE_SIZE)
+#define IMM2D_HEIGHT (RIGHE * TILE_SIZE)
 #define IMM2D_WINDOW_TITLE "Pac-Man"
-#define IMM2S_SCALE 1
+#define IMM2D_SCALE 1
 
 #include "immediate2d.h"
 
-void run() {}
+// ==================== MAPPA ====================
 
+char mappa[RIGHE][COLONNE + 1] = {
+    "############################",
+    "#............##............#",
+    "#.####.#####.##.#####.####.#",
+    "#o####.#####.##.#####.####o#",
+    "#.####.#####.##.#####.####.#",
+    "#..........................#",
+    "#.####.##.########.##.####.#",
+    "#.####.##.########.##.####.#",
+    "#......##....##....##......#",
+    "######.##### ## #####.######",
+    "     #.##          ##.#     ",
+    "     #.## ###--### ##.#     ",
+    "######.## #      # ##.######",
+    "      .   #      #   .      ",
+    "######.## #      # ##.######",
+    "     #.## ######## ##.#     ",
+    "     #.##          ##.#     ",
+    "######.## ######## ##.######",
+    "#............##............#",
+    "#.####.#####.##.#####.####.#",
+    "#.####.#####.##.#####.####.#",
+    "#o..##.......P........##..o#",
+    "###.##.##.########.##.##.###",
+    "###.##.##.########.##.##.###",
+    "#......##....##....##......#",
+    "#.##########.##.##########.#",
+    "#.##########.##.##########.#",
+    "#..........................#",
+    "############################",
+    "                            ",
+    "                            "
+};
+
+// ==================== VARIABILI ====================
+
+// Posizione iniziale di Pac-Man
+int pacR = 21;
+int pacC = 13;
+
+// Direzione corrente e direzione richiesta
+int dirR = 0;
+int dirC = 0;
+
+int nextDirR = 0;
+int nextDirC = 0;
+
+// Punteggio
+int punteggio = 0;
+
+
+// ==================== MOVIMENTO ====================
+
+// Controlla se una cella è libera
+bool cellaLibera(int r, int c) {
+
+    // Tunnel orizzontale
+    if (c < 0 || c >= COLONNE) {
+        return true;
+    }
+
+    if (r < 0 || r >= RIGHE) {
+        return false;
+    }
+
+    char cella = mappa[r][c];
+
+    // Non attraversa muri e porta
+    return (cella != '#' && cella != '-');
+}
+
+
+// Aggiorna la posizione di Pac-Man
+void aggiornaPacMan() {
+
+    // Controlla se può cambiare direzione
+    if (nextDirR != 0 || nextDirC != 0) {
+
+        if (cellaLibera(pacR + nextDirR, pacC + nextDirC)) {
+            dirR = nextDirR;
+            dirC = nextDirC;
+        }
+    }
+
+    // Calcola la nuova posizione
+    int nuovaR = pacR + dirR;
+    int nuovaC = pacC + dirC;
+
+    // Controlla se può muoversi
+    if (cellaLibera(nuovaR, nuovaC)) {
+
+        pacR = nuovaR;
+        pacC = nuovaC;
+
+        // Teletrasporto nel tunnel
+        if (pacC < 0) {
+            pacC = COLONNE - 1;
+        }
+        else if (pacC >= COLONNE) {
+            pacC = 0;
+        }
+
+        // Mangia i puntini
+        if (mappa[pacR][pacC] == '.') {
+
+            mappa[pacR][pacC] = ' ';
+            punteggio += 10;
+        }
+
+        // Mangia i power pellet
+        else if (mappa[pacR][pacC] == 'o') {
+
+            mappa[pacR][pacC] = ' ';
+            punteggio += 50;
+        }
+    }
+}
+
+
+// ==================== DISEGNO ====================
+
+// Disegna la mappa, Pac-Man e il punteggio
+void disegnaTutto() {
+
+    Clear(Black);
+
+    // Disegna la mappa
+    for (int r = 0; r < RIGHE; r++) {
+
+        for (int c = 0; c < COLONNE; c++) {
+
+            int x = c * TILE_SIZE;
+            int y = r * TILE_SIZE;
+
+            char cella = mappa[r][c];
+
+            // Muri
+            if (cella == '#') {
+
+                DrawRectangle(
+                    x, y,
+                    TILE_SIZE, TILE_SIZE,
+                    Blue, Blue
+                );
+            }
+
+            // Porta
+            else if (cella == '-') {
+
+                DrawRectangle(
+                    x,
+                    y + TILE_SIZE / 3,
+                    TILE_SIZE,
+                    4,
+                    LightMagenta,
+                    LightMagenta
+                );
+            }
+
+            // Puntini
+            else if (cella == '.') {
+
+                DrawCircle(
+                    x + TILE_SIZE / 2,
+                    y + TILE_SIZE / 2,
+                    3,
+                    White, White
+                );
+            }
+
+            // Power pellet
+            else if (cella == 'o') {
+
+                DrawCircle(
+                    x + TILE_SIZE / 2,
+                    y + TILE_SIZE / 2,
+                    8,
+                    White, White
+                );
+            }
+        }
+    }
+
+    // Disegna Pac-Man
+    int px = pacC * TILE_SIZE + TILE_SIZE / 2;
+    int py = pacR * TILE_SIZE + TILE_SIZE / 2;
+
+    DrawCircle(
+        px, py,
+        10,
+        Yellow, Yellow
+    );
+
+    // Disegna il punteggio
+    DrawString(
+        10,
+        IMM2D_HEIGHT - 40,
+        ("Punteggio: " + std::to_string(punteggio)).c_str(),
+        "Arial",
+        20,
+        White
+    );
+}
+
+
+// ==================== SCHERMATA INIZIALE ====================
+
+void schermataIniziale() {
+
+    char key = 0;
+
+    while (key != Enter && key != Esc) {
+
+        Clear(Black);
+
+        // Titolo
+        DrawString(
+            IMM2D_WIDTH / 2,
+            IMM2D_HEIGHT / 2 - 100,
+            "PAC-MAN",
+            "PacFont",
+            60,
+            Yellow,
+            true
+        );
+
+        // Istruzioni
+        DrawString(
+            IMM2D_WIDTH / 2,
+            IMM2D_HEIGHT / 2 + 20,
+            "PREMI INVIO PER INIZIARE",
+            "Arcade",
+            22,
+            White,
+            true
+        );
+
+        DrawString(
+            IMM2D_WIDTH / 2,
+            IMM2D_HEIGHT / 2 + 65,
+            "WASD / ← ↑ → ↓ = MOVIMENTO",
+            "PAC-FONT.TTF",
+            18,
+            White,
+            true
+        );
+
+        DrawString(
+            IMM2D_WIDTH / 2,
+            IMM2D_HEIGHT / 2 + 100,
+            "ESC = ESCI",
+            "Arcade",
+            18,
+            White,
+            true
+        );
+
+        Present();
+
+        key = LastKey();
+
+        Wait(10);
+    }
+}
+
+
+// ==================== GIOCO ====================
+
+void run() {
+
+    // Pulisce la P iniziale dalla mappa
+    mappa[pacR][pacC] = ' ';
+
+    // Attiva il double buffering
+    UseDoubleBuffering(true);
+
+    // Mostra la schermata iniziale
+    schermataIniziale();
+
+    // Se viene premuto ESC, esce
+    if (LastKey() == Esc) {
+        CloseWindow();
+        return;
+    }
+
+    // Ciclo principale
+    while (true) {
+
+        // Legge il tasto premuto
+        char key = LastKey();
+
+        // ESC per uscire
+        if (key == Esc) {
+            break;
+        }
+
+        // MOVIMENTO VERSO L'ALTO
+        if (key == Up || key == 'w' || key == 'W') {
+
+            nextDirR = -1;
+            nextDirC = 0;
+        }
+
+        // MOVIMENTO VERSO IL BASSO
+        else if (key == Down || key == 's' || key == 'S') {
+
+            nextDirR = 1;
+            nextDirC = 0;
+        }
+
+        // MOVIMENTO VERSO SINISTRA
+        else if (key == Left || key == 'a' || key == 'A') {
+
+            nextDirR = 0;
+            nextDirC = -1;
+        }
+
+        // MOVIMENTO VERSO DESTRA
+        else if (key == Right || key == 'd' || key == 'D') {
+
+            nextDirR = 0;
+            nextDirC = 1;
+        }
+
+        // Aggiorna il gioco
+        aggiornaPacMan();
+
+        // Disegna tutto
+        disegnaTutto();
+
+        // Mostra il frame
+        Present();
+
+        // Velocità di gioco
+        Wait(120);
+    }
+
+    // Chiude la finestra
+    CloseWindow();
+}
