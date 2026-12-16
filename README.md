@@ -9,20 +9,20 @@
 ## 🧱 1. Struttura del gioco
 - [x] Creare la finestra grafica.
 - [x] Impostare dimensioni e aggiornamento della finestra.
-- [ ] Creare la matrice della mappa.
-- [ ] Disegnare muri, corridoi e spazi vuoti.
+- [x] Creare la matrice della mappa.
+- [x] Disegnare muri, corridoi e spazi vuoti.
 
 ## 🟡 2. Pac-Man
-- [ ] Disegnare Pac-Man.
-- [ ] Gestire il movimento con le frecce direzionali.
-- [ ] Impedire il passaggio attraverso i muri.
-- [ ] Gestire la posizione sulla matrice.
+- [x] Disegnare Pac-Man.
+- [x] Gestire il movimento con le frecce direzionali.
+- [x] Impedire il passaggio attraverso i muri.
+- [x] Gestire la posizione sulla matrice.
 
 ## 🍒 3. Pallini e punteggio
-- [ ] Inserire i pallini nella mappa.
-- [ ] Rimuovere i pallini quando Pac-Man li raccoglie.
-- [ ] Aggiornare il punteggio.
-- [ ] Inserire i pallini speciali.
+- [x] Inserire i pallini nella mappa.
+- [x] Rimuovere i pallini quando Pac-Man li raccoglie.
+- [x] Aggiornare il punteggio.
+- [x] Inserire i pallini speciali.
 
 ## 👻 4. Fantasmini
 - [ ] Disegnare i quattro fantasmini.
@@ -40,7 +40,7 @@
 ## ✨ 6. Grafica e rifinitura
 - [ ] Migliorare l'aspetto di Pac-Man e dei fantasmini.
 - [ ] Aggiungere animazioni.
-- [ ] Realizzare una schermata iniziale.
+- [x] Realizzare una schermata iniziale.
 - [ ] Aggiungere schermate di vittoria e sconfitta.
 - [ ] Aggiungere effetti sonori.
 
