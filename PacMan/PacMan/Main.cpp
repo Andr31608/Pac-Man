@@ -12,6 +12,9 @@ const int TILE_SIZE = 28;
 #define IMM2D_WINDOW_TITLE "Pac-Man"
 #define IMM2D_SCALE 1
 
+#define FONTSIZE 60
+#define FONTSIZE2 25
+
 #include "immediate2d.h"
 
 // ==================== MAPPA ====================
@@ -50,12 +53,53 @@ char mappa1[RIGHE][COLONNE + 1] = {      //legenda: # = muro, - = porta, . = pun
     "                            "
 };
 
+char mappa2[RIGHE][COLONNE + 1] = {
+    "############################",
+    "#o........##..............o#",
+    "#.#######.##.########.####.#",
+    "#.......#.##.#........#....#",
+    "#######.#.##.#.########.##.#",
+    "#.......#....#..........##.#",
+    "#.##########.##########.##.#",
+	"#............##............#",             //DA RIVEDERE QUESTA MAPPA 
+    "###.######.#.##.#.######.###",
+    "  #.#......#....#......#.#  ",
+    "  #.#.####.######.####.#.#  ",
+    "###...#....#.--.#....#...###",
+    "#.#####.##.#    #.##.#####.#",
+    "#.......##.#    #.##.......#",
+    "#######.##.######.##.#######",
+    "      #.##........##.#      ",
+    "######.##.##########.#######",
+    "#............##............#",
+    "#.##########.##.##########.#",
+    "#..........#....#..........#",
+    "##########.#.##.#.##########",
+    "#..........#....#..........#",
+    "#.####.#######P######.####.#",
+    "#o...#................#...o#",
+    "###.#.##.#######.##.#.##.###",
+    "#...#....#....#....#...#...#",
+    "#.###.#.#.####.#.#.####.##.#",
+    "#......#..........#........#",
+    "#.#######.####.######.####.#",
+    "#..........................#",
+    "############################"
+};
+
+
 
 // ==================== VARIABILI ====================
 
-// Posizione iniziale di Pac-Man
+// Posizione iniziale di Pac - Man (livello 1)
 int pacR = 21;
 int pacC = 13;
+
+
+/* Posizione iniziale di Pac - Man (livello 2) DA CREARE UN IF PER VERIFICARE CHE LIVELLO SI STA GIOCANDO
+int pacR = 15;
+int pacC = 13;
+*/
 
 // Direzione corrente e direzione richiesta
 int dirR = 0;
@@ -156,46 +200,25 @@ void disegnaTutto() {
             // Muri
             if (cella == '#') {
 
-                DrawRectangle(
-                    x, y,
-                    TILE_SIZE, TILE_SIZE,
-                    Blue, Blue
-                );
+                DrawRectangle(x, y, TILE_SIZE, TILE_SIZE, Blue, Blue);
             }
 
             // Porta
             else if (cella == '-') {
 
-                DrawRectangle(
-                    x,
-                    y + TILE_SIZE / 3,
-                    TILE_SIZE,
-                    4,
-                    LightMagenta,
-                    LightMagenta
-                );
+                DrawRectangle(x,y + TILE_SIZE / 3, TILE_SIZE, 4, LightMagenta, LightMagenta);
             }
 
             // Puntini
             else if (cella == '.') {
 
-                DrawCircle(
-                    x + TILE_SIZE / 2,
-                    y + TILE_SIZE / 2,
-                    3,
-                    White, White
-                );
+                DrawCircle(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 3, White, White);
             }
 
             // Power pellet
             else if (cella == 'o') {
 
-                DrawCircle(
-                    x + TILE_SIZE / 2,
-                    y + TILE_SIZE / 2,
-                    8,
-                    White, White
-                );
+                DrawCircle(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 8, White, White);
             }
         }
     }
@@ -204,21 +227,10 @@ void disegnaTutto() {
     int px = pacC * TILE_SIZE + TILE_SIZE / 2;
     int py = pacR * TILE_SIZE + TILE_SIZE / 2;
 
-    DrawCircle(
-        px, py,
-        10,
-        Yellow, Yellow
-    );
+    DrawCircle(px, py, 10, Yellow, Yellow);
 
     // Disegna il punteggio
-    DrawString(
-        10,
-        IMM2D_HEIGHT - 40,
-        ("Punteggio: " + std::to_string(punteggio)).c_str(),
-        "Arial",
-        20,
-        White
-    );
+    DrawString(10 ,IMM2D_HEIGHT - 40, ("Punteggio: " + std::to_string(punteggio)).c_str(), "Arial", 20, White);
 }
 
 
@@ -232,47 +244,22 @@ void schermataIniziale() {
 
         Clear(Black);
 
+
         // Titolo
-        DrawString(
-            IMM2D_WIDTH / 2,
-            IMM2D_HEIGHT / 2 - 100,
-            "PAC-MAN",
-            "PacFont",
-            60,
-            Yellow,
-            true
-        );
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 - 100, "PAC-MAN", "Pacfont", FONTSIZE, Yellow, true);
 
         // Istruzioni
-        DrawString(
-            IMM2D_WIDTH / 2,
-            IMM2D_HEIGHT / 2 + 20,
-            "PREMI INVIO PER INIZIARE",
-            "Arcade",
-            22,
-            White,
-            true
-        );
+        DrawString(IMM2D_WIDTH / 2,IMM2D_HEIGHT / 2 + 20,"PREMI INVIO PER INIZIARE","Arcade",22,White,true);
 
-        DrawString(
-            IMM2D_WIDTH / 2,
-            IMM2D_HEIGHT / 2 + 65,
-            "WASD / ← ↑ → ↓ = MOVIMENTO",
-            "PAC-FONT.TTF",
-            18,
-            White,
-            true
-        );
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 65, "WASD / ← ↑ → ↓ = MOVIMENTO", "Arcade", 18, White, true);
 
-        DrawString(
-            IMM2D_WIDTH / 2,
-            IMM2D_HEIGHT / 2 + 100,
-            "ESC = ESCI",
-            "Arcade",
-            18,
-            White,
-            true
-        );
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 100, "ESC = ESCI", "Arcade", 18, White, true);
+
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 155, "SELEZIONA IL LIVELLO", "Arcade", 18, White, true); 
+
+		DrawRectangle(IMM2D_WIDTH / 2 - 250, IMM2D_HEIGHT / 2 + 250, 150, 85, Yellow, Yellow);
+
+		DrawString(IMM2D_WIDTH / 2 - 175, IMM2D_HEIGHT / 2 + 280, "LIVELLO 1", "Arial Bold", 20, Black, true);
 
         Present();
 
@@ -282,19 +269,59 @@ void schermataIniziale() {
     }
 }
 
+//==================== CARICAMENTO FONT ====================
+
+bool LoadFontFile(const wchar_t* file, const char* alias, int sizePt)
+{
+    // Percorso relativo: prima la cartella corrente, poi quella dell'exe
+    std::wstring path = file;
+    if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES)
+    {
+        wchar_t exe[MAX_PATH];
+        GetModuleFileNameW(nullptr, exe, MAX_PATH);
+        std::wstring dir = exe;
+        path = dir.substr(0, dir.find_last_of(L"\\/") + 1) + file;
+    }
+
+    // Mai distrutta: deve vivere quanto il font che la usa
+    auto* collection = new Gdiplus::PrivateFontCollection;
+    if (collection->AddFontFile(path.c_str()) != Gdiplus::Ok) return false;
+
+    Gdiplus::FontFamily family;
+    int found = 0;
+    collection->GetFamilies(1, &family, &found);
+    if (found < 1) return false;
+
+    // Se il file contiene solo grassetto o corsivo, usa quello stile
+    int style = Gdiplus::FontStyleRegular;
+    while (style < 3 && !family.IsStyleAvailable(style)) ++style;
+
+    auto font = std::make_unique<Gdiplus::Font>(&family, static_cast<Gdiplus::REAL>(sizePt), style);
+    if (font->GetLastStatus() != Gdiplus::Ok) return false;
+
+    std::lock_guard<std::mutex> lock(imm2d_bitmapLock);
+    imm2d_fonts[{ alias, sizePt }] = std::move(font);
+    return true;
+}
+
 
 // ==================== GIOCO ====================
 
 void run() {
 
-    // Pulisce la P iniziale dalla          
+	// Pulisce la P iniziale dalla mappa         
     mappa1[pacR][pacC] = ' ';
 
     // Attiva il double buffering
     UseDoubleBuffering(true);
 
-    // Mostra la schermata iniziale
-    schermataIniziale();
+    
+	// Carica il font Pacfont
+
+    if (!LoadFontFile(L"PAC-FONT.TTF", "Pacfont", FONTSIZE))
+    {
+        return;
+    }
 
     // Se viene premuto ESC, esce
     if (LastKey() == Esc) {
@@ -302,6 +329,9 @@ void run() {
         return;
     }
 
+    // Mostra la schermata iniziale
+    schermataIniziale();
+   
     // Ciclo principale
     while (true) {
 
@@ -313,6 +343,9 @@ void run() {
             break;
         }
 
+
+		// ============MOVIMENTI===========
+     
         // MOVIMENTO VERSO L'ALTO
         if (key == Up || key == 'w' || key == 'W') {
 
@@ -340,6 +373,8 @@ void run() {
             nextDirR = 0;
             nextDirC = 1;
         }
+
+        
 
         // Aggiorna il gioco
         aggiornaPacMan();
