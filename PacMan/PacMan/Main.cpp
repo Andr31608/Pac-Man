@@ -1,4 +1,3 @@
-
 #define IMM2D_IMPLEMENTATION
 
 #include <string>
@@ -12,7 +11,7 @@ const int TILE_SIZE = 28;
 #define IMM2D_WINDOW_TITLE "Pac-Man"
 #define IMM2D_SCALE 1
 
-#define FONTSIZE 60
+#define FONTSIZE 75
 #define FONTSIZE2 25
 
 #include "immediate2d.h"
@@ -53,53 +52,51 @@ char mappa1[RIGHE][COLONNE + 1] = {      //legenda: # = muro, - = porta, . = pun
     "                            "
 };
 
-char mappa2[RIGHE][COLONNE + 1] = {
+
+ char mappa2[RIGHE][COLONNE + 1] = {
     "############################",
-    "#o........##..............o#",
-    "#.#######.##.########.####.#",
-    "#.......#.##.#........#....#",
-    "#######.#.##.#.########.##.#",
-    "#.......#....#..........##.#",
-    "#.##########.##########.##.#",
-	"#............##............#",             //DA RIVEDERE QUESTA MAPPA 
-    "###.######.#.##.#.######.###",
-    "  #.#......#....#......#.#  ",
-    "  #.#.####.######.####.#.#  ",
-    "###...#....#.--.#....#...###",
-    "#.#####.##.#    #.##.#####.#",
-    "#.......##.#    #.##.......#",
-    "#######.##.######.##.#######",
-    "      #.##........##.#      ",
-    "######.##.##########.#######",
-    "#............##............#",
-    "#.##########.##.##########.#",
-    "#..........#....#..........#",
-    "##########.#.##.#.##########",
-    "#..........#....#..........#",
-    "#.####.#######P######.####.#",
-    "#o...#................#...o#",
-    "###.#.##.#######.##.#.##.###",
-    "#...#....#....#....#...#...#",
-    "#.###.#.#.####.#.#.####.##.#",
-    "#......#..........#........#",
-    "#.#######.####.######.####.#",
+    "#o...........##...........o#",
+    "#.####.#####.##.#####.####.#",
+    "#.####.#####.##.#####.####.#",
     "#..........................#",
-    "############################"
+    "#.####.##.########.##.####.#",
+    "#......##..........##......#",
+    "#.#.##.##.########.##.##.#.#",
+    "#..........................#",
+    "####.################.######",
+    "   #.##            ##.#     ",
+    "   #.## ###----### ##.#     ",
+    "####.## #        # ##.######",
+    "....... #        #   .......",
+    "####.## #        # ##.######",
+    "   #.## ########## ##.#     ",
+    "   #.##            ##.#     ",
+    "####.##.##########.##.######",
+    "#............##............#",
+    "#.####.#####.##.#####.####.#",
+    "#o...#.......P........#...o#",
+    "###.##.##.########.##.##.###",
+    "#...##.##....##....##.##...#",
+    "#.####.#####.##.#####.####.#",
+    "#......##....##....##......#",
+    "#.####.##.########.##.####.#",
+    "#.####.##.########.##.####.#",
+    "#..........................#",
+    "############################",
+    "                            ",
+    "                            "
 };
 
 
 
 // ==================== VARIABILI ====================
 
-// Posizione iniziale di Pac - Man (livello 1)
+// Posizione iniziale di Pac - Man
 int pacR = 21;
 int pacC = 13;
 
 
-/* Posizione iniziale di Pac - Man (livello 2) DA CREARE UN IF PER VERIFICARE CHE LIVELLO SI STA GIOCANDO
-int pacR = 15;
-int pacC = 13;
-*/
+
 
 // Direzione corrente e direzione richiesta
 int dirR = 0;
@@ -126,7 +123,7 @@ bool cellaLibera(int r, int c) {
         return false;
     }
 
-    char cella = mappa1[r][c];  
+    char cella = mappa1[r][c];
 
     // Non attraversa muri e porta
     return (cella != '#' && cella != '-');
@@ -206,7 +203,7 @@ void disegnaTutto() {
             // Porta
             else if (cella == '-') {
 
-                DrawRectangle(x,y + TILE_SIZE / 3, TILE_SIZE, 4, LightMagenta, LightMagenta);
+                DrawRectangle(x, y + TILE_SIZE / 3, TILE_SIZE, 4, LightMagenta, LightMagenta);
             }
 
             // Puntini
@@ -230,43 +227,109 @@ void disegnaTutto() {
     DrawCircle(px, py, 10, Yellow, Yellow);
 
     // Disegna il punteggio
-    DrawString(10 ,IMM2D_HEIGHT - 40, ("Punteggio: " + std::to_string(punteggio)).c_str(), "Arial", 20, White);
+    DrawString(10, IMM2D_HEIGHT - 40, ("Punteggio: " + std::to_string(punteggio)).c_str(), "Arial", 20, White);
 }
 
 
 // ==================== SCHERMATA INIZIALE ====================
 
-void schermataIniziale() {
+int schermataIniziale() {
 
     char key = 0;
+    int livelloSelezionato = 1;
 
     while (key != Enter && key != Esc) {
 
         Clear(Black);
 
-
         // Titolo
-        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 - 100, "PAC-MAN", "Pacfont", FONTSIZE, Yellow, true);
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 - 250, "PAC-MAN", "Pacfont", FONTSIZE, Yellow, true);
 
         // Istruzioni
-        DrawString(IMM2D_WIDTH / 2,IMM2D_HEIGHT / 2 + 20,"PREMI INVIO PER INIZIARE","Arcade",22,White,true);
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 0, "PREMI INVIO PER INIZIARE", "Arcade", 22, White, true);
 
         DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 65, "WASD / ← ↑ → ↓ = MOVIMENTO", "Arcade", 18, White, true);
 
         DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 100, "ESC = ESCI", "Arcade", 18, White, true);
 
-        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 155, "SELEZIONA IL LIVELLO", "Arcade", 18, White, true); 
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 155, "SELEZIONA IL LIVELLO", "Arcade", 18, White, true);
 
-		DrawRectangle(IMM2D_WIDTH / 2 - 250, IMM2D_HEIGHT / 2 + 250, 150, 85, Yellow, Yellow);
 
-		DrawString(IMM2D_WIDTH / 2 - 175, IMM2D_HEIGHT / 2 + 280, "LIVELLO 1", "Arial Bold", 20, Black, true);
+        // Disegna i pulsanti per selezionare il livello
+
+        DrawRectangle(IMM2D_WIDTH / 2 - 300, IMM2D_HEIGHT / 2 + 250, 150, 85, Green, Green);
+
+        DrawString(IMM2D_WIDTH / 2 - 225, IMM2D_HEIGHT / 2 + 280, "LIVELLO 1", "Arial Bold", 20, Black, true);
+
+        DrawRectangle(IMM2D_WIDTH / 2 - 75, IMM2D_HEIGHT / 2 + 250, 150, 85, Yellow, Yellow);
+
+        DrawString(IMM2D_WIDTH / 2, IMM2D_HEIGHT / 2 + 280, "LIVELLO 2", "Arial Bold", 20, Black, true);
+
+        DrawRectangle(IMM2D_WIDTH / 2 + 150, IMM2D_HEIGHT / 2 + 250, 150, 85, Red, Red);
+
+        DrawString(IMM2D_WIDTH / 2 + 225, IMM2D_HEIGHT / 2 + 280, "LIVELLO 3", "Arial Bold", 20, Black, true);
+
+        // Disegna il bordo bianco attorno al livello selezionato
+
+        if (livelloSelezionato == 1) {
+
+            DrawRectangle(IMM2D_WIDTH / 2 - 304, IMM2D_HEIGHT / 2 + 246, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 - 304, IMM2D_HEIGHT / 2 + 335, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 - 304, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 - 150, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+
+        }
+
+        else if (livelloSelezionato == 2) {
+
+            DrawRectangle(IMM2D_WIDTH / 2 - 79, IMM2D_HEIGHT / 2 + 246, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 - 79, IMM2D_HEIGHT / 2 + 335, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 - 79, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 + 75, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+
+        }
+
+        else if (livelloSelezionato == 3) {
+
+            DrawRectangle(IMM2D_WIDTH / 2 + 146, IMM2D_HEIGHT / 2 + 246, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 + 146, IMM2D_HEIGHT / 2 + 335, 158, 4, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 + 146, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+            DrawRectangle(IMM2D_WIDTH / 2 + 300, IMM2D_HEIGHT / 2 + 250, 4, 85, White, White);
+
+        }
+
 
         Present();
 
         key = LastKey();
 
+
+        // Selezione del livello con le frecce
+
+        if (key == Left) {
+
+            if (livelloSelezionato > 1) {
+                livelloSelezionato--;
+            }
+
+        }
+
+        else if (key == Right) {
+
+            if (livelloSelezionato < 3) {
+                livelloSelezionato++;
+            }
+
+        }
+
         Wait(10);
     }
+
+    if (key == Esc) {
+        return 0;       // ESC: non avvia nessun livello
+    }
+
+    return livelloSelezionato;
 }
 
 //==================== CARICAMENTO FONT ====================
@@ -309,14 +372,14 @@ bool LoadFontFile(const wchar_t* file, const char* alias, int sizePt)
 
 void run() {
 
-	// Pulisce la P iniziale dalla mappa         
+    // Pulisce la P iniziale dalla mappa         
     mappa1[pacR][pacC] = ' ';
 
     // Attiva il double buffering
     UseDoubleBuffering(true);
 
-    
-	// Carica il font Pacfont
+
+    // Carica il font Pacfont
 
     if (!LoadFontFile(L"PAC-FONT.TTF", "Pacfont", FONTSIZE))
     {
@@ -330,8 +393,45 @@ void run() {
     }
 
     // Mostra la schermata iniziale
-    schermataIniziale();
-   
+    int livello = schermataIniziale();
+
+    // Se viene premuto ESC nel menu, esce
+    if (livello == 0) {
+        CloseWindow();
+        return;
+    }
+
+    // Carica il livello 2 solo se è stato selezionato
+    if (livello == 2) {
+
+        // Copia mappa2 in mappa1: le funzioni del gioco usano già mappa1
+        for (int r = 0; r < RIGHE; r++) {
+            for (int c = 0; c < COLONNE + 1; c++) {
+                mappa1[r][c] = mappa2[r][c];
+            }
+        }
+
+        // Posizione iniziale di Pac-Man nel livello 2
+        pacR = 22;
+        pacC = 14;
+
+        // Rimuove la P dalla mappa
+        mappa1[pacR][pacC] = ' ';
+    }
+    else {
+        // Posizione iniziale di Pac-Man nel livello 1
+        pacR = 21;
+        pacC = 13;
+        mappa1[pacR][pacC] = ' ';
+    }
+
+    // Azzera direzioni e punteggio
+    dirR = 0;
+    dirC = 0;
+    nextDirR = 0;
+    nextDirC = 0;
+    punteggio = 0;
+
     // Ciclo principale
     while (true) {
 
@@ -344,8 +444,8 @@ void run() {
         }
 
 
-		// ============MOVIMENTI===========
-     
+        // ============MOVIMENTI===========
+
         // MOVIMENTO VERSO L'ALTO
         if (key == Up || key == 'w' || key == 'W') {
 
@@ -374,7 +474,7 @@ void run() {
             nextDirC = 1;
         }
 
-        
+
 
         // Aggiorna il gioco
         aggiornaPacMan();
